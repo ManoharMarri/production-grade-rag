@@ -1,0 +1,128 @@
+<mxfile host="app.diagrams.net" modified="2024-01-01T00:00:00.000Z" agent="Mozilla/5.0" version="22.1.0" etag="production-rag" type="device">
+  <diagram name="RAG Architecture" id="production-rag-arch">
+    <mxGraphModel dx="1434" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="client-lane" value="Client Layer" style="swimlane;horizontal=0;fillColor=#dae8fc;strokeColor=#6c8ebf;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="web-app" value="Web App" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="client-lane">
+          <mxGeometry x="60" y="35" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="mobile-app" value="Mobile" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="client-lane">
+          <mxGeometry x="180" y="35" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="api-clients" value="API Clients / SDK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="client-lane">
+          <mxGeometry x="300" y="35" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gateway" value="API Gateway / Nginx&#xa;Load Balancer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="480" y="140" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fastapi-box" value="FastAPI Application (Async)" style="swimlane;fillColor=#d5e8d4;strokeColor=#82b366;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="1120" height="520" as="geometry" />
+        </mxCell>
+
+        <mxCell id="auth-box" value="Auth &amp; RBAC&#xa;• JWT / OAuth2&#xa;• Role-Based Access&#xa;• Permission Checker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="fastapi-box">
+          <mxGeometry x="40" y="40" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rate-box" value="Rate Limiting&#xa;• Semaphore (10)&#xa;• Request Throttling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="fastapi-box">
+          <mxGeometry x="220" y="40" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="metrics-box" value="Prometheus&#xa;Metrics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="fastapi-box">
+          <mxGeometry x="380" y="40" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="routes-lane" value="API Routes (v1)" style="swimlane;fillColor=#f5f5f5;strokeColor=#666666;startSize=25;" vertex="1" parent="fastapi-box">
+          <mxGeometry x="40" y="140" width="1040" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="route-auth" value="/auth&#xa;Login/Register" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="routes-lane">
+          <mxGeometry x="20" y="30" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="route-docs" value="/documents&#xa;Upload/Status/Delete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="routes-lane">
+          <mxGeometry x="130" y="30" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="route-ret" value="/retrieval&#xa;Query/Stream" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="routes-lane">
+          <mxGeometry x="260" y="30" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="route-admin" value="/admin&#xa;Users/Health" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="routes-lane">
+          <mxGeometry x="380" y="30" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="services-lane" value="Async Services Layer" style="swimlane;fillColor=#f5f5f5;strokeColor=#666666;startSize=25;" vertex="1" parent="fastapi-box">
+          <mxGeometry x="40" y="230" width="1040" height="270" as="geometry" />
+        </mxCell>
+
+        <mxCell id="svc-docproc" value="Document Processor&#xa;• PDF (pypdf)&#xa;• DOCX (python-docx)&#xa;• TXT/HTML (BS4)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="services-lane">
+          <mxGeometry x="20" y="35" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-chunk" value="Chunking Service&#xa;• Recursive&#xa;• Semantic&#xa;• Token-based" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="services-lane">
+          <mxGeometry x="190" y="35" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-embed" value="Embedding Service&#xa;• OpenAI (async)&#xa;• Local ST&#xa;• Cache + Batch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="services-lane">
+          <mxGeometry x="350" y="35" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-vector" value="Vector Store&#xa;• Qdrant Async&#xa;• Per-User Collection&#xa;• Cosine Distance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="services-lane">
+          <mxGeometry x="510" y="35" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-retrieve" value="Hybrid Retrieval&#xa;• Dense Search&#xa;• Sparse Keyword&#xa;• RRF Fusion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="services-lane">
+          <mxGeometry x="20" y="140" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-rerank" value="Reranker&#xa;• Cohere API&#xa;• Cross-Encoder&#xa;• Relevance Score" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="services-lane">
+          <mxGeometry x="190" y="140" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-llm" value="LLM Service&#xa;• OpenAI GPT-4o&#xa;• Streaming&#xa;• Prompt Templates" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="services-lane">
+          <mxGeometry x="350" y="140" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-pipeline" value="RAG Pipeline&#xa;(Orchestrator)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1" vertex="1" parent="services-lane">
+          <mxGeometry x="540" y="140" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="data-lane" value="Data &amp; External Layer" style="swimlane;fillColor=#e6f3ff;strokeColor=#0070c0;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="40" y="750" width="1120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="db-qdrant" value="Qdrant&#xa;Vector DB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="data-lane">
+          <mxGeometry x="60" y="45" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="db-redis" value="Redis&#xa;Cache" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="data-lane">
+          <mxGeometry x="200" y="45" width="100" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="db-s3" value="S3 / MinIO&#xa;Object Storage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="data-lane">
+          <mxGeometry x="320" y="45" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ext-lane" value="External APIs" style="swimlane;fillColor=#ffe6cc;strokeColor=#d79b00;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="210" width="200" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-openai" value="OpenAI API&#xa;Embeddings + GPT-4o" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="ext-lane">
+          <mxGeometry x="40" y="40" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-cohere" value="Cohere API&#xa;Reranker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="ext-lane">
+          <mxGeometry x="40" y="120" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="client-lane" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="gateway" target="fastapi-box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="svc-embed" target="ext-lane">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="svc-rerank" target="ext-lane">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="svc-llm" target="ext-lane">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="fastapi-box" target="data-lane">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
